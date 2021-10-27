@@ -26,4 +26,10 @@ For each individual, we take the following steps:
 1. identify the individual's economic status.
 2. identify the individual's home district (in which they are presumed to work).
 3. identify, based on the individual's economic status, the likelihood with which they will interact with any other economic status group (e.g. the likelihood that a soldier with interact with another soldier; a teacher will interact with a student; an agricultural worker will interact with a homemaker).
-4. 
+4. identify the work bubble size as a function of the individual's economic status (e.g. how many people a teacher will likely interact with in a day).
+5. while the individual's work bubble is smaller than the required size:
+     * draw from the likelihood list which economic status the new candidate bubblemate should have.
+     * draw a random other person from the appropriate economic status group within the individual's home district.
+     * add this candidate to the individual's work bubble.
+
+During the simulation, individuals will pick some number of people within their work bubble to interact with during work hours.
