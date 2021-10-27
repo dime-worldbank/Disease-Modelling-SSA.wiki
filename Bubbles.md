@@ -1,7 +1,7 @@
 We use the idea of bubbles to create regularity within the simulation. Bubbles reflect the way that we consistently interact with the same people within our communities in the course of our routine activities. Thus, a community bubble may reflect our friends, coreligionists, fellow hobbyists, and so forth; work bubbles may capture those who work in the same store, office, at the local coffee shop, etc. By using bubbles, we provide a more realistic understanding of human behaviour, avoiding the patterns of true random mixing.
 
 There exist two kinds of bubbles within this simulation:
-* community bubbles
+* community bubbles.
 * work bubbles.
 
 **One important note**: individuals travelling to other districts may interact with a random cross-section of those physically present. This is because they are outside of their routine activity patterns. Future work may capture the specific behaviours of those who routinely travel between districts.
