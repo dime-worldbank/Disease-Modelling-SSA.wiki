@@ -48,6 +48,26 @@ plt.show()
 plt.clf()
 ```
 ![sinewave_with_ci.png](https://github.com/RobertManningSmith/sankey_diagram/blob/4b1c6e219943182b6760f3fc717a3bb6443941df/sinewave_with_ci.png)
+### Map plotting
+```python
+# Plotting a map
+# First thing needed is to get the shape file ready by geopandas
+zimbabwe = geopandas.read_file(zimShapeFile)
+# Create dummy case numbers for each district
+max_n_cases = 100000
+dummy_cases = np.random.randint(10, high=max_n_cases, size=len(zimbabwe), dtype=int)
+# Store the number of cases in the geopandas df to be plotted later
+zimbabwe['Cases'] = dummy_cases
+# Create an axis which we can plot on (necessary)
+fig, ax = plt.subplots()
+# use df.plot to produce the graph
+zimbabwe.plot(ax=ax, column='Cases', cmap='Greens', edgecolor='k', legend=True, vmax=max_n_cases)
+plt.title('Covid cases in Zimbabwe')
+# Turn off the x and y axis to make it look neater
+plt.axis('off')
+plt.show()
+```
+![test map](https://github.com/RobertManningSmith/sankey_diagram/blob/a82676afe5d87d44e3c161fbdd30876c895fee34/testmap.png)
 
 ### Sankey diagrams
 Example of a Sankey diagram
