@@ -130,3 +130,26 @@ plt.close()
 Colours in python can be specified in a number of ways, you can use strings to call certain colours as shown here:
 
 ![python colours](https://github.com/RobertManningSmith/sankey_diagram/blob/b0fe436a93534395574ed5495a29740d4fff41c1/colors.png)
+
+You can specify RGB (red, green, blue) values to create colours. This is useful if you are plotting a bunch of lines/bars/whatevers and you need to create a number of distinct colours and you don't want to specify exactly the colours used for each line by name. Note that the RGB numbers need to be between 1 and 0. An example is shown in the bar plot below:
+```python
+
+x = np.arange(1, 10)
+y = np.multiply(x, 5)
+reds = [[1 / i, 0, 0] for i in x]
+greens = [[0, 1 / i, 0] for i in x]
+blues = [[0, 0, 1 / i] for i in x]
+plt.bar(x, y, color=reds)
+plt.show()
+plt.clf()
+plt.bar(x, y, color=greens)
+plt.show()
+plt.clf()
+plt.bar(x, y, color=blues)
+plt.show()
+plt.clf()
+```
+![reds](https://github.com/RobertManningSmith/sankey_diagram/blob/fdfaf6b7f07adc5a4c2a9db2e0f0e054158ba025/reds.png)
+![greens](https://github.com/RobertManningSmith/sankey_diagram/blob/fdfaf6b7f07adc5a4c2a9db2e0f0e054158ba025/greens.png)
+![blues](https://github.com/RobertManningSmith/sankey_diagram/blob/fdfaf6b7f07adc5a4c2a9db2e0f0e054158ba025/blues.png)
+
