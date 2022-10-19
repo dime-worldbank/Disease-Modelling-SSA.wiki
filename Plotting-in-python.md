@@ -1,6 +1,9 @@
 Hi everyone, to help with everyone's plotting for the model I thought I'd include a couple of guides on plotting in python, specifically using matplotlib.
 
 ### Basic line plot:
+The plot function basically takes a set of x,y coordinates and joins the dots together, nothing particularly exciting but it works!
+
+A couple of things that are worth mentioning now is that the length (number) of the x values must equal the length (number) of the y values
 ```python
 # Create dummy data
 x = np.linspace(0, np.pi * 3, 100)
@@ -122,3 +125,8 @@ plt.close()
 ```
 
 ![Sankey Diagram Example](https://raw.githubusercontent.com/RobertManningSmith/sankey_diagram/main/sankey_example.png)
+
+### Colo(U)rs
+Colours in python can be specified in a number of ways, you can use strings to call certain colours as shown here:
+
+![python colors] (https://i.stack.imgur.com/lFZum.png)
