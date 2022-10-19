@@ -129,4 +129,4 @@ plt.close()
 ### Colours
 Colours in python can be specified in a number of ways, you can use strings to call certain colours as shown here:
 
-![python colours] (https://github.com/RobertManningSmith/sankey_diagram/blob/b0fe436a93534395574ed5495a29740d4fff41c1/colors.png)
+![python colours](https://github.com/RobertManningSmith/sankey_diagram/blob/b0fe436a93534395574ed5495a29740d4fff41c1/colors.png)
