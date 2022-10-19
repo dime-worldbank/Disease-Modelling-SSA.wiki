@@ -44,7 +44,7 @@ plt.xlim([0, 10])
 plt.show()
 plt.clf()
 ```
-![Simple plot with confidence interval example](https://raw.githubusercontent.com/RobertManningSmith/sankey_diagram/main/sinewave_with_ci.png)
+![sinewave_with_ci.png](https://github.com/RobertManningSmith/sankey_diagram/blob/4b1c6e219943182b6760f3fc717a3bb6443941df/sinewave_with_ci.png)
 
 ### Sankey diagrams
 Example of a Sankey diagram
