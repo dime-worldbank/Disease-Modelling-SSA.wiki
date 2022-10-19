@@ -21,7 +21,7 @@ plt.clf()
 ![Simple plot example](https://raw.githubusercontent.com/RobertManningSmith/sankey_diagram/main/sinewav.png)
 ### Confidence intervals
 Example of a plotting a confidence interval
-python```
+```python
 # Create dummy data
 x = np.linspace(0, np.pi * 3, 100)
 y = np.sin(x)
