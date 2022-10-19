@@ -1,6 +1,6 @@
 Hi everyone, to help with everyone's plotting for the model I thought I'd include a couple of guides on plotting in python, specifically using matplotlib.
 
-Basic line plot:
+### Basic line plot:
 ```python
 # Create dummy data
 x = np.linspace(0, np.pi * 3, 100)
@@ -18,7 +18,33 @@ plt.xlim([0, 10])
 plt.show()
 plt.clf()
 ```
-![Sankey Diagram Example](https://raw.githubusercontent.com/RobertManningSmith/sankey_diagram/main/sinewav.png)
+![Simple plot example](https://raw.githubusercontent.com/RobertManningSmith/sankey_diagram/main/sinewav.png)
+### Confidence intervals
+Example of a plotting a confidence interval
+python```
+# Create dummy data
+x = np.linspace(0, np.pi * 3, 100)
+y = np.sin(x)
+# Create a dummy confidence interval
+y_upper_CI = np.add(y, 0.2)
+y_lower_CI = np.add(y, - 0.2)
+# Plot with the basic line function
+plt.plot(x, y, color='r', alpha=0.3, label='Estimate')
+# Plot the 95% C.I.
+plt.fill_between(x, y_lower_CI, y_upper_CI, color='r', alpha=0.2, label='95% C.I.')
+# Create graph labels
+plt.xlabel('x')
+plt.ylabel('sin(x)')
+plt.legend()
+plt.title('A riveting sine wave')
+# Set the max and minimum values shown on the x and y axis
+plt.ylim([- 1.5, 1.5])
+plt.xlim([0, 10])
+# save the figure
+plt.show()
+plt.clf()
+```
+![Simple plot with confidence interval example](https://raw.githubusercontent.com/RobertManningSmith/sankey_diagram/main/sinewave_with_ci.png)
 
 ### Sankey diagrams
 Example of a Sankey diagram
