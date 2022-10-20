@@ -209,9 +209,12 @@ plt.show()
 ```
 ![slightly improved subplot](https://github.com/RobertManningSmith/sankey_diagram/blob/694f4e9519e708ef4757e564d77dbdabbbce3fa5/better_simple_subplot.png)
 
-This is a little bit better, but it's still ugly and we can do better. We can improve the look of these plots with a few extra steps as shown in the next section
+This is a little bit better, but it's still ugly and we can do better. One issue is that the figure size is small, which is a problem when we are trying to fit multiple subplots on the same figure. We can improve the look of these plots with a few extra steps as shown in the next section!
 
 ### Subplots (medium fancy)
+In the next level of subplot plotting we are going to firstly create a figure and specify a figure size, this stops subplots being crammed together in a small space. We are then going to create a bunch of axis (thing of these as the actual subplots) and plot onto the axis. For some absolutely horrible reason the functions used to change things on subplots changes when you specify each axis. 
+
+![test_gif](https://github.com/RobertManningSmith/sankey_diagram/blob/ce9e1cb51702fb11fd4fe00da2abd8b18944e2f4/effect_of_runs_5%25.gif)
 
 
 ### Subplots (fanciest)
