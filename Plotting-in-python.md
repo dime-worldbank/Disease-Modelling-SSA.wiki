@@ -82,11 +82,52 @@ y = np.log(x)
 plt.stem(x, y, linefmt='r-.', markerfmt='g*')
 plt.xlabel('x')
 plt.ylabel('Log(x)')
-plt.title('Lolipop plots')
+plt.title('Lolipop plots (absolute eyesore of a colour scheme)')
 plt.show()
 ```
-![lolipop plots](https://github.com/RobertManningSmith/sankey_diagram/blob/271571291bf707f8ac3cbec1e4d07b7c6e719bae/lolipop.png)
+![lolipop plots](https://github.com/RobertManningSmith/sankey_diagram/blob/9cbee245faf3ac8f9e19e8b6b0de5a1390bbebbd/lolipop.png)
 
+### Joy division plots
+```python
+# Create new Figure with black background
+fig = plt.figure(figsize=(8, 8), facecolor='black')
+
+# Add a subplot with no frame
+ax = plt.subplot(111, frameon=False)
+# Format data from model run
+onedrive_file_path = "/Users/robbiework/Library/CloudStorage/OneDrive-UniversityCollegeLondon/data/output/ICCS/" \
+                     "extended_submission/ver_3 (multiDist)/50_perc/beta_0.3/output/"
+
+# Generate epidemic curves from different runs
+# Create a list to store the number of cases in
+lines = []
+# Iterate over each output file
+for file in os.listdir(onedrive_file_path):
+    # load the data
+    data = pd.read_csv(onedrive_file_path + file, delimiter='\t')
+    # drop the column that is normally there
+    data = data.drop('Unnamed: 10', axis=1)
+    # Calculate the total number of cases in all districts at each point in time
+    data = data.groupby('time').sum()
+    # Calculate the total new cases (both symptomatic and asymptomatic)
+    data['new_cases'] = data['metric_new_cases_asympt'] + data['metric_new_cases_sympt']
+    # Store this in lines
+    lines.append(list(data['new_cases']))
+
+# Generate line plots, iterate over number of runs
+for i in range(len(os.listdir(onedrive_file_path))):
+    # We need something to push the lines up on the plot, otherwise each line will be plotted on top of one another and
+    # it will look messy, create this y-axis offset (this is just made up and will be individual to the graph, but works
+    # for this graph at least
+    y_offset = i * max([max(j) for j in lines]) / len(os.listdir(onedrive_file_path)) * 2
+    # Plot the line
+    ax.plot(np.arange(len(lines[i])), np.add(y_offset, lines[i]), color="w", lw=2)
+
+plt.title('Joy division where okay, never really got into them,\n but at least we have cool graphs', color='w')
+plt.show()
+plt.clf()
+```
+![joy division plot](https://github.com/RobertManningSmith/sankey_diagram/blob/9cbee245faf3ac8f9e19e8b6b0de5a1390bbebbd/joy_division.png)
 ### Sankey diagrams
 Example of a Sankey diagram
 ```python
