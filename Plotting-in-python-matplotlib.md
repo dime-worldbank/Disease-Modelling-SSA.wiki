@@ -544,6 +544,56 @@ plt.close()
 
 ![Sankey Diagram Example](https://raw.githubusercontent.com/RobertManningSmith/sankey_diagram/main/sankey_example.png)
 
+### Gifs
+Gifs are really useful to convey information in a presentation, or just to help you understand model for yourself. Essentially they are a bunch of images played one after the other, so to create the gif, we first have to create a bunch of images. Fortunately I have a ton of pictures of my dog which we can use to create a gif.
+
+I've made a little function to create a gif, if you are creating a gif of something which needs to be in a particular order (e.g. moving forward in time) then make sure to label the date in the figure title, you can then set the 'files_numbered' parameter to be true and then you will be set!
+
+
+```python
+import os
+import re
+from PIL import Image, ImageDraw
+
+
+def pictures_to_gif(filepath, savepath, savename, gif_duration, files_numbered=False):
+    """
+    
+    :param filepath: A folder where you have the images you want to make a gif from
+    :param savepath: A filepath where you want to save the gif
+    :param savename: The filename of your gif
+    :param gif_duration: How long you want your gif to have between images (no idea what units this is in)
+    :param files_numbered: If the order in which the images is shown is important you need to set this to true and make 
+    sure that your file names are saved in the order you want to make a gif with e.g. cases_day_1.png etc...
+    :return: 
+    """
+    # Find the files
+    files = os.listdir(filepath)
+    # If necessary order the files
+    if files_numbered:
+        files.sort(key=lambda f: int(re.sub('\D', '', f)))
+    # Create a list to store the images in
+    images = []
+    for file in files:
+        im = Image.open(filepath + file)
+        draw = ImageDraw.Draw(im)
+        images.append(im)
+    # Some kind of saving operation, I never dug in to the details to be honest, but it works
+    images[0].save(savepath + savename, save_all=True, append_images=images[1:], optimize=False,
+                   duration=gif_duration, loop=0)
+# get the pictures of the dog
+picture_folder = "/Users/robbiework/PycharmProjects/spacialEpidemiologyAnalysis/Barney/"
+# Choose where to save the gif
+save_folder = "/Users/robbiework/PycharmProjects/spacialEpidemiologyAnalysis/crappyPlots/"
+# give the gif a name
+save_name = 'barney.gif'
+# make sure that each image goes by slowly enough for everyone to enjoy
+gif_duration = 200
+# Use the function
+pictures_to_gif(picture_folder, save_folder, save_name, gif_duration, files_numbered=False)
+```
+![barney](https://github.com/RobertManningSmith/sankey_diagram/blob/efc82dc6df8e96d3914aab4d935e38bebbce20d2/barney.gif)
+
 ### Colours
 Colours in python can be specified in a number of ways, you can use strings to call certain colours as shown here:
 
