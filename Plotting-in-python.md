@@ -69,6 +69,24 @@ plt.show()
 ```
 ![test map](https://github.com/RobertManningSmith/sankey_diagram/blob/a82676afe5d87d44e3c161fbdd30876c895fee34/testmap.png)
 
+### Lolipop plots
+```python 
+# Lolipop plots
+# You can create a lolipop plot fairly easily by using the stem function from matplotlib
+# create data
+x = range(1, 41)
+y = np.log(x)
+
+# stem function, linefmt changes the line format (dotted, solid dashed etc...) and colour, markerfmt does the same for
+# the marker
+plt.stem(x, y, linefmt='r-.', markerfmt='g*')
+plt.xlabel('x')
+plt.ylabel('Log(x)')
+plt.title('Lolipop plots')
+plt.show()
+```
+![lolipop plots](https://github.com/RobertManningSmith/sankey_diagram/blob/271571291bf707f8ac3cbec1e4d07b7c6e719bae/lolipop.png)
+
 ### Sankey diagrams
 Example of a Sankey diagram
 ```python
