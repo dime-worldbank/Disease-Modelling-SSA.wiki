@@ -155,6 +155,65 @@ plt.clf()
 ```
 ![joy division plot](https://github.com/RobertManningSmith/sankey_diagram/blob/9cbee245faf3ac8f9e19e8b6b0de5a1390bbebbd/joy_division.png)
 
+### Subplots (simplest)
+
+Subplots in matplotlib can be really annoying, the most simple way to plot them it to use the plt.subplots(n_rows, n_columns, plot_number) route but this can lead to strange bunching up of the plots and general messiness. But if you're after a quick plot then this is the way to go. Let's plot a few (bad) examples:
+
+```python
+x = np.linspace(0, 20, 1000)
+sin_x = np.sin(x)
+cos_x = np.cos(x)
+tan_x = np.tan(x)
+plt.subplot(1, 3, 1)
+plt.plot(x, sin_x, color='r')
+plt.xlabel('x')
+plt.ylabel('sin(x)')
+plt.title('The sine function')
+plt.subplot(1, 3, 2)
+plt.plot(x, cos_x, color='g')
+plt.xlabel('x')
+plt.ylabel('cos(x)')
+plt.title('The cosine function')
+plt.subplot(1, 3, 3)
+plt.plot(x, tan_x, color='b')
+plt.xlabel('x')
+plt.ylabel('tan(x)')
+plt.title('The tangent function')
+plt.show()
+```
+![bad simple subplot](https://github.com/RobertManningSmith/sankey_diagram/blob/694f4e9519e708ef4757e564d77dbdabbbce3fa5/bad_simple_subplot.png)
+
+So although this was a fairly quick to make plot, it doesn't look very nice. After we make the figure we can adjust things in the subplot to improve the way it looks however:
+```python
+x = np.linspace(0, 20, 1000)
+sin_x = np.sin(x)
+cos_x = np.cos(x)
+tan_x = np.tan(x)
+plt.subplot(1, 3, 1)
+plt.plot(x, sin_x, color='r')
+plt.xlabel('x')
+plt.ylabel('sin(x)')
+plt.title('The sine function')
+plt.subplot(1, 3, 2)
+plt.plot(x, cos_x, color='g')
+plt.xlabel('x')
+plt.ylabel('cos(x)')
+plt.title('The cosine function')
+plt.subplot(1, 3, 3)
+plt.plot(x, tan_x, color='b')
+plt.xlabel('x')
+plt.ylabel('tan(x)')
+plt.title('The tangent function')
+plt.subplots_adjust(wspace=1)
+plt.show()
+```
+![slightly improved subplot](https://github.com/RobertManningSmith/sankey_diagram/blob/694f4e9519e708ef4757e564d77dbdabbbce3fa5/better_simple_subplot.png)
+
+This is a little bit better, but it's still ugly and we can do better. We can improve the look of these plots with a few extra steps as shown in the next section
+
+### Subplots (medium fancy)
+
+
 ### Subplots (fanciest)
 Say for example, you have information from two model scenarios (e.g. green scenario, red scenario) and you want plot multiple output from these scenarios. These outputs will have either come from the green or red scenario so it would be nice if we can clearly group the scenarios on the same graph.
 
