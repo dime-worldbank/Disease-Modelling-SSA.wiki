@@ -91,6 +91,7 @@ plt.show()
 ![lolipop plots](https://github.com/RobertManningSmith/sankey_diagram/blob/9cbee245faf3ac8f9e19e8b6b0de5a1390bbebbd/lolipop.png)
 
 ### Joy division plots
+These look very complicated, but it's actually not as hard to make them as you would think. Really all that happens in these plots is we plot a bunch of lines with the same x values on top of one another (offsetting the y values each time to make sure we aren't plotting things on top of one-another). With a few extra specified parameters we can change how the figures look (in this case making them black) to make the recognisable style of the plots 
 ```python
 # Create new Figure with black background
 fig = plt.figure(figsize=(8, 8), facecolor='black')
