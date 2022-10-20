@@ -248,8 +248,7 @@ fig.supxlabel('Time', color='w', fontweight='bold', fontsize=15)
 # Create a figure title
 fig.suptitle('The shape of the epidemic curves for cases and deaths,\n for each model run', color='w',
              fontweight='bold', fontsize=15)
-plt.savefig('/Users/robbiework/PycharmProjects/spacialEpidemiologyAnalysis/crappyPlots/'
-            'very_cool_joy_division_graph.png')
+plt.show()
 
 ```
 ![Fanciest subplot controls](https://github.com/RobertManningSmith/sankey_diagram/blob/dd628d2e603aa0bf958dcd26ac5bf181629aec48/very_cool_joy_division_graph.png)
