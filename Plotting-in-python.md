@@ -128,6 +128,131 @@ plt.show()
 plt.clf()
 ```
 ![joy division plot](https://github.com/RobertManningSmith/sankey_diagram/blob/9cbee245faf3ac8f9e19e8b6b0de5a1390bbebbd/joy_division.png)
+
+```python
+import pandas as pd
+from matplotlib import pyplot as plt
+import numpy as np
+import os
+# Fanciest subplot options, including subfigures (aka a group of subplots with the possibility to share labels),
+# subplots, and joy division plots
+# Get the data from the ICCS runs and format it:
+# create a shorthand reference to where we stored the output files (onedrive)
+v3_50_file_path = "/Users/robbiework/Library/CloudStorage/OneDrive-UniversityCollegeLondon/data/output/ICCS/" \
+                  "extended_submission/ver_3 (multiDist)/50_perc/beta_0.3/output/"
+v3_5_file_path = "/Users/robbiework/Library/CloudStorage/OneDrive-UniversityCollegeLondon/data/output/ICCS/" \
+                 "extended_submission/ver_3 (multiDist)/5_perc/beta_0.3/output/"
+
+# Generate epidemic curves from different runs
+# Create a list to store the number of cases in the 50 percent runs
+v3_50_perc_cases_lines = []
+v3_50_perc_deaths_lines = []
+# Iterate over each output file
+for file in os.listdir(v3_50_file_path):
+    # load the data
+    data = pd.read_csv(v3_50_file_path + file, delimiter='\t')
+    # drop the column that is normally there
+    data = data.drop('Unnamed: 10', axis=1)
+    # Calculate the total number of cases in all districts at each point in time
+    data = data.groupby('time').sum()
+    # Calculate the total new cases (both symptomatic and asymptomatic)
+    data['new_cases'] = data['metric_new_cases_asympt'] + data['metric_new_cases_sympt']
+    # Store this in lines
+    v3_50_perc_cases_lines.append(list(data['new_cases']))
+    # Death lines
+    v3_50_perc_deaths_lines.append(list(data['metric_new_deaths']))
+# Create a list to store the number of cases in the 5 percent runs
+v3_5_perc_cases_lines = []
+v3_5_perc_deaths_lines = []
+# Iterate over each output file
+for file in os.listdir(v3_5_file_path):
+    # load the data
+    data = pd.read_csv(v3_5_file_path + file, delimiter='\t')
+    # drop the column that is normally there
+    data = data.drop('Unnamed: 10', axis=1)
+    # Calculate the total number of cases in all districts at each point in time
+    data = data.groupby('time').sum()
+    # Calculate the total new cases (both symptomatic and asymptomatic)
+    data['new_cases'] = data['metric_new_cases_asympt'] + data['metric_new_cases_sympt']
+    # Store this in lines
+    v3_5_perc_cases_lines.append(list(data['new_cases']))
+    # Death lines
+    v3_5_perc_deaths_lines.append(list(data['metric_new_deaths']))
+
+# Create the figure, specifying the size and background colour
+fig = plt.figure(figsize=(12, 8), constrained_layout=True, facecolor='black')
+# Create two subfigures which will store results from each sample size
+(subfig1, subfig2) = fig.subfigures(1, 2, facecolor='black')
+# On subfig1, add two axis (subplots)
+(ax11, ax12) = subfig1.subplots(2, 1)
+# Make the axis (subplots) black
+ax11.set_facecolor('black')
+ax12.set_facecolor('black')
+
+# Generate line plots, iterating over number of runs
+for i in range(len(os.listdir(v3_5_file_path))):
+    # We need something to push the lines up on the plot, otherwise each line will be plotted on top of one another and
+    # it will look messy, create this y-axis offset (this is just made up and will be individual to the graph, but works
+    # for this graph at least)
+    y_offset = i * max([max(j) for j in v3_5_perc_cases_lines]) / len(os.listdir(v3_5_file_path)) * 2
+    # Do same for deaths
+    y_deaths_offset = i * max([max(j) for j in v3_5_perc_deaths_lines]) / len(os.listdir(v3_5_file_path)) * 2
+    # Plot the cases on axis 11 in white
+    ax11.plot(np.arange(len(v3_5_perc_cases_lines[i])), np.add(y_offset, v3_5_perc_cases_lines[i]), color="w", lw=2)
+    # Plot the deaths on axis 12 in red
+    ax12.plot(np.arange(len(v3_5_perc_deaths_lines[i])),
+              np.add(y_deaths_offset, v3_5_perc_deaths_lines[i]), color="r", lw=2)
+# Currently the axis for these plots are invisible, say we want to see the number of cases and deaths each day, then we
+# have to alter parts of the axis so they show on a black background (their default colour is black, hence them not
+# appearing)
+# On the top subplot, we only don't want to see any information so turn the x and y ticks off
+ax11.set_xticks([])
+ax11.set_yticks([])
+# On the bottom subplot, we only want to see the x axis, so specify the axis, and make the ticks black and labels red
+ax12.tick_params(axis='x', color='black', labelcolor='r')
+# Set x and y labels to say what we are plotting on each subplot
+ax11.set_ylabel('Cases', color='w', fontweight='bold', fontsize=15)
+ax12.set_ylabel('Deaths', color='r', fontweight='bold', fontsize=15)
+# let people know the sample size for this plot by using the suptitle function
+subfig1.suptitle('5%', fontweight='bold', color='w')
+# Do the same for the 50 percent sample
+# On subfig2, add two axis (subplots)
+(ax21, ax22) = subfig2.subplots(2, 1)
+# Make the axis (subplots) black
+ax21.set_facecolor('black')
+ax22.set_facecolor('black')
+# Generate line plots, iterating over number of runs
+for i in range(len(os.listdir(v3_50_file_path))):
+    # We need something to push the lines up on the plot, otherwise each line will be plotted on top of one another and
+    # it will look messy, create this y-axis offset (this is just made up and will be individual to the graph, but works
+    # for this graph at least)
+    y_offset = i * max([max(j) for j in v3_50_perc_cases_lines]) / len(os.listdir(v3_50_file_path)) * 2
+    # Do same for deaths
+    y_deaths_offset = i * max([max(j) for j in v3_50_perc_deaths_lines]) / len(os.listdir(v3_50_file_path)) * 2
+    # Plot the cases on axis 21 in white
+    ax21.plot(np.arange(len(v3_50_perc_cases_lines[i])), np.add(y_offset, v3_50_perc_cases_lines[i]), color="w", lw=2)
+    # Plot the deaths on axis 22 in red
+    ax22.plot(np.arange(len(v3_50_perc_deaths_lines[i])),
+              np.add(y_deaths_offset, v3_50_perc_deaths_lines[i]), color="r", lw=2)
+# we don't want either to show on the top plot so turn off the axis
+ax21.set_xticks([])
+ax21.set_yticks([])
+# On the bottom subplot, we only want to see only the x axis, so specify that axis, and make the ticks black and labels
+# red
+ax22.tick_params(axis='x', color='black', labelcolor='r')
+
+# let people know the sample size for this plot by using the suptitle function
+subfig2.suptitle('50%', fontweight='bold', color='w')
+# Label the figure's x-axis
+fig.supxlabel('Time', color='w', fontweight='bold', fontsize=15)
+# Create a figure title
+fig.suptitle('The shape of the epidemic curves for cases and deaths,\n for each model run', color='w',
+             fontweight='bold', fontsize=15)
+plt.savefig('/Users/robbiework/PycharmProjects/spacialEpidemiologyAnalysis/crappyPlots/'
+            'very_cool_joy_division_graph.png')
+
+```
+![Fanciest subplot controls](https://github.com/RobertManningSmith/sankey_diagram/blob/dd628d2e603aa0bf958dcd26ac5bf181629aec48/very_cool_joy_division_graph.png)
 ### Sankey diagrams
 Example of a Sankey diagram
 ```python
