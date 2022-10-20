@@ -194,6 +194,8 @@ fig.supxlabel('Overall figure xlabel', color='w')
 plt.show()
 ```
 ![fanciest subplots columns](https://github.com/RobertManningSmith/sankey_diagram/blob/43616b3c7b8b766d99fad328615d2fcc69a3f284/subfig_columns.png)
+
+
 Plotting shared scenarios in a shared row:
 ```python
 
