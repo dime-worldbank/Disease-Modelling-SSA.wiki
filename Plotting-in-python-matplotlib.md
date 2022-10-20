@@ -1,5 +1,8 @@
 Hi everyone, to help with everyone's plotting for the model I thought I'd include a couple of guides on plotting in python, specifically using matplotlib.
 
+Just to put it somewhere useful, here is a link to the matplotlib website where you can find more examples and documentation: https://matplotlib.org/
+
+
 ### Basic line plot:
 The plot function basically takes a set of x,y coordinates and joins the dots together, nothing particularly exciting but it works!
 
@@ -17,7 +20,6 @@ plt.title('A riveting sine wave')
 # Set the max and minimum values shown on the x and y axis
 plt.ylim([- 1.5, 1.5])
 plt.xlim([0, 10])
-# save the figure
 plt.show()
 plt.clf()
 ```
@@ -43,7 +45,6 @@ plt.title('A riveting sine wave')
 # Set the max and minimum values shown on the x and y axis
 plt.ylim([- 1.5, 1.5])
 plt.xlim([0, 10])
-# save the figure
 plt.show()
 plt.clf()
 ```
@@ -89,7 +90,26 @@ plt.title('Lolipop plots (absolute eyesore of a colour scheme)')
 plt.show()
 ```
 ![lolipop plots](https://github.com/RobertManningSmith/sankey_diagram/blob/9cbee245faf3ac8f9e19e8b6b0de5a1390bbebbd/lolipop.png)
+Unfortunately I can't seem to find a simple way to do the same thing where the points attach to a y-axis so I've made a function to do this:
+```python
+def add_lolipop_stalks_on_y_axis(x_values, y_values, colour):
+    """
+    x_values: the x coordinates 
+    y_values: the y coordinates
+    colour: what colour you want the line to be
+    """
+    for idx, y_val in enumerate(y_values):
+        plt.hlines(y=y_val, xmin=min(x_values), xmax=x_values[idx], color=colour)
 
+x = np.arange(0, 20)
+y = x**2
+plt.scatter(x, y, color='r')
+plt.xlabel('x')
+plt.ylabel('x squared')
+add_lolipop_stalks_on_y_axis(x, y, 'r')
+plt.show()
+```
+![y-axis lolipop](https://github.com/RobertManningSmith/sankey_diagram/blob/5c35897560bf95620744748035871875b2c3c54e/y_axis_lolipop.png)
 ### Joy division plots
 These look very complicated, but it's actually not as hard to make them as you would think. Really all that happens in these plots is we plot a bunch of lines with the same x values on top of one another (offsetting the y values each time to make sure we aren't plotting things on top of one-another). With a few extra specified parameters we can change how the figures look (in this case making them black) to make the recognisable style of the plots 
 ```python
@@ -401,7 +421,6 @@ sankey.add(flows=flow2,
            edgecolor='#58A4B0',  # choose colour
            facecolor='#58A4B0')
 diagrams = sankey.finish()
-plt.savefig('sankey_example.png', dpi=600)
 plt.show()
 plt.close()
 ```
