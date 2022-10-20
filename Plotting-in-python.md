@@ -58,6 +58,9 @@ max_n_cases = 100000
 dummy_cases = np.random.randint(10, high=max_n_cases, size=len(zimbabwe), dtype=int)
 # Store the number of cases in the geopandas df to be plotted later
 zimbabwe['Cases'] = dummy_cases
+######### ------- very important to note that the data you are storing on to the Zimbabwe file needs to be ordered by district
+######### so say you have data like (d_1, 10), (d_2, 20),..., (d_60, 60). When you are adding this onto the geopandas dataframe it must
+######### be ordered in ascending district order
 # Create an axis which we can plot on (necessary)
 fig, ax = plt.subplots()
 # use df.plot to produce the graph
