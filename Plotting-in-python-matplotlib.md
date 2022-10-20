@@ -214,8 +214,59 @@ This is a little bit better, but it's still ugly and we can do better. One issue
 ### Subplots (medium fancy)
 In the next level of subplot plotting we are going to firstly create a figure and specify a figure size, this stops subplots being crammed together in a small space. We are then going to create a bunch of axis (thing of these as the actual subplots) and plot onto the axis. For some absolutely horrible reason the functions used to change things on subplots changes when you specify each axis. 
 
-![test_gif](https://github.com/RobertManningSmith/sankey_diagram/blob/ce9e1cb51702fb11fd4fe00da2abd8b18944e2f4/effect_of_runs_5%25.gif)
+```python
+number_rows = 1
+number_columns = 3
+x = np.linspace(0, 20, 1000)
+sin_x = np.sin(x)
+cos_x = np.cos(x)
+tan_x = np.tan(x)
+fig = plt.figure(figsize=(18, 6))
+(ax11, ax12, ax13) = fig.subplots(number_rows, number_columns)
+ax11.plot(x, sin_x, color='r')
+ax11.set_xlabel('x')
+ax11.set_ylabel('sin(x)')
+ax11.set_title('The sine function')
+ax12.plot(x, cos_x, color='g')
+ax12.set_xlabel('x')
+ax12.set_ylabel('cos(x)')
+ax12.set_title('The cosine function')
+ax13.plot(x, tan_x, color='b')
+ax13.set_xlabel('x')
+ax13.set_ylabel('tan(x)')
+ax13.set_title('The tangent function')
+plt.show()
+```
 
+![medium fancy](https://github.com/RobertManningSmith/sankey_diagram/blob/7e3a53b6c514bfe729c40dc60f8a904df3ab5928/medium_subplots.png)
+
+We can also gain access to additional labelling tools which are useful for giving meaning to multiple plots
+```python
+number_rows = 1
+number_columns = 3
+x = np.linspace(0, 20, 1000)
+sin_x = np.sin(x)
+cos_x = np.cos(x)
+tan_x = np.tan(x)
+fig = plt.figure(figsize=(18, 6))
+(ax11, ax12, ax13) = fig.subplots(number_rows, number_columns)
+ax11.plot(x, sin_x, color='r')
+ax11.set_xlabel('x')
+ax11.set_ylabel('sin(x)')
+ax11.set_title('The sine function')
+ax12.plot(x, cos_x, color='g')
+ax12.set_xlabel('x')
+ax12.set_ylabel('cos(x)')
+ax12.set_title('The cosine function')
+ax13.plot(x, tan_x, color='b')
+ax13.set_xlabel('x')
+ax13.set_ylabel('tan(x)')
+ax13.set_title('The tangent function')
+fig.suptitle('The SohCahToa business')
+plt.show()
+```
+
+![medium fancy with title](https://github.com/RobertManningSmith/sankey_diagram/blob/7e3a53b6c514bfe729c40dc60f8a904df3ab5928/medium_subplots_with_suptitle.png)
 
 ### Subplots (fanciest)
 Say for example, you have information from two model scenarios (e.g. green scenario, red scenario) and you want plot multiple output from these scenarios. These outputs will have either come from the green or red scenario so it would be nice if we can clearly group the scenarios on the same graph.
