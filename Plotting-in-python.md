@@ -359,3 +359,21 @@ plt.clf()
 ![greens](https://github.com/RobertManningSmith/sankey_diagram/blob/fdfaf6b7f07adc5a4c2a9db2e0f0e054158ba025/greens.png)
 ![blues](https://github.com/RobertManningSmith/sankey_diagram/blob/fdfaf6b7f07adc5a4c2a9db2e0f0e054158ba025/blues.png)
 
+### Linestyles
+If you need to distinguish between lines beyond just colour, you can do so with linestyle controls
+
+```python
+import matplotlib.pyplot as plt
+# Plot a horizontal line spanning the x axis, specify different linestyles
+plt.axhline(y=1, linestyle='solid', color='r', label='solid')
+plt.axhline(y=2, linestyle='dotted', color='r', label='dotted')
+plt.axhline(y=3, linestyle='dashed', color='r', label='dashed')
+plt.axhline(y=4, linestyle='dashdot', color='r', label='dashdot')
+plt.legend()
+plt.xticks([])
+plt.yticks([])
+plt.title('Different linestyles!')
+plt.show()
+```
+![Linestyles](https://github.com/RobertManningSmith/sankey_diagram/blob/cace13f31810bdb6a5038bfe3aca9cc7b7931cc4/linestyle.png)
+
