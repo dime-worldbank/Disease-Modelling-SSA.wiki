@@ -204,7 +204,7 @@ fig.supxlabel('Overall figure xlabel', color='w')
 plt.show()
 ```
 ![fanciest subplots rows](https://github.com/RobertManningSmith/sankey_diagram/blob/43616b3c7b8b766d99fad328615d2fcc69a3f284/subfig_rows.png)
-
+Now let's put this into a bit of context with some model output from the ICCS submission runs, let's plot the number of cases and deaths in each of the 5% runs, and then do the same for the 50% runs.
 
 ```python
 import pandas as pd
