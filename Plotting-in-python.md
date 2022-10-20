@@ -175,6 +175,33 @@ plt.show()
 Plotting shared scenarios in a shared row:
 ```python
 
+# Create the figure, specifying the size and background colour
+fig = plt.figure(figsize=(8, 8), constrained_layout=True, facecolor='black')
+# Create two subfigures each of which have some meaning behind or reason to group them together
+(subfig1, subfig2) = fig.subfigures(2, 1, facecolor='black')
+# On subfig1, add two green axis (subplots)
+(ax11, ax12) = subfig1.subplots(1, 2)
+ax11.set_facecolor('g')
+ax12.set_facecolor('g')
+# Add a title over these two plots which describes the information relevant to both plots
+subfig1.suptitle('Usefully grouped green subplots on subfig1', color='g')
+# Add a y and x label over both plots which describes the information relevant to both plots
+subfig1.supylabel('Something on shared on the y-axis, subfig1', color='g')
+subfig1.supxlabel('Something on shared on the x-axis, subfig1', color='g')
+# On subfig1, add two red axis (subplots)
+(ax21, ax22) = subfig2.subplots(1, 2)
+ax21.set_facecolor('r')
+ax22.set_facecolor('r')
+# Add a title over these two plots which describes the information relevant to both plots
+subfig2.suptitle('Usefully grouped red subplots on subfig2', color='r')
+# Add a ylabel over both plots which describes the information relevant to both plots
+subfig2.supylabel('Something on shared on the y-axis, subfig2', color='r')
+subfig2.supxlabel('Something on shared on the x-axis, subfig2', color='r')
+# add a title to describe what we are seeing in the figure overall
+fig.suptitle('A plot showing the grouping of subplot objects by color', color='w')
+fig.supylabel('Overall figure ylabel', color='w')
+fig.supxlabel('Overall figure xlabel', color='w')
+plt.show()
 ```
 ![fanciest subplots rows](https://github.com/RobertManningSmith/sankey_diagram/blob/43616b3c7b8b766d99fad328615d2fcc69a3f284/subfig_rows.png)
 
