@@ -133,6 +133,52 @@ plt.clf()
 ```
 ![joy division plot](https://github.com/RobertManningSmith/sankey_diagram/blob/9cbee245faf3ac8f9e19e8b6b0de5a1390bbebbd/joy_division.png)
 
+### Subplots (fanciest)
+Say for example, you have information from two model scenarios (e.g. green scenario, red scenario) and you want plot multiple output from these scenarios. These outputs will have either come from the green or red scenario so it would be nice if we can clearly group the scenarios on the same graph.
+
+We can do this using the fanciest form of subplotting I know how to use, where we first make the **figure** object, then attach **subfigures** to the **figure**, and then **subplots** to the **subfigures**... It's a bit of a headache, but doing this allows you to control things in a lot of detail and label things nicely.
+
+Below we plot green and red squares first as columns and then as rows. The only thing that changes in the following code sections is how we define the shape of the subfigures and subplots
+
+Plotting shared scenarios in a shared column:
+
+```python
+# Create the figure, specifying the size and background colour
+fig = plt.figure(figsize=(8, 8), constrained_layout=True, facecolor='black')
+# Create two subfigures each of which have some meaning behind or reason to group them together
+(subfig1, subfig2) = fig.subfigures(1, 2, facecolor='black')
+# On subfig1, add two green axis (subplots)
+(ax11, ax12) = subfig1.subplots(2, 1)
+ax11.set_facecolor('g')
+ax12.set_facecolor('g')
+# Add a title over these two plots which describes the information relevant to both plots
+subfig1.suptitle('Usefully grouped green subplots on subfig1', color='g')
+# Add a y and x label over both plots which describes the information relevant to both plots
+subfig1.supylabel('Something on shared on the y-axis, subfig1', color='g')
+subfig1.supxlabel('Something on shared on the x-axis, subfig1', color='g')
+# On subfig1, add two red axis (subplots)
+(ax21, ax22) = subfig2.subplots(2, 1)
+ax21.set_facecolor('r')
+ax22.set_facecolor('r')
+# Add a title over these two plots which describes the information relevant to both plots
+subfig2.suptitle('Usefully grouped red subplots on subfig2', color='r')
+# Add a ylabel over both plots which describes the information relevant to both plots
+subfig2.supylabel('Something on shared on the y-axis, subfig2', color='r')
+subfig2.supxlabel('Something on shared on the x-axis, subfig2', color='r')
+# add a title to describe what we are seeing in the figure overall
+fig.suptitle('A plot showing the grouping of subplot objects by color', color='w')
+fig.supylabel('Overall figure ylabel', color='w')
+fig.supxlabel('Overall figure xlabel', color='w')
+plt.show()
+```
+![fanciest subplots columns](https://github.com/RobertManningSmith/sankey_diagram/blob/43616b3c7b8b766d99fad328615d2fcc69a3f284/subfig_columns.png)
+Plotting shared scenarios in a shared row:
+```python
+
+```
+![fanciest subplots rows](https://github.com/RobertManningSmith/sankey_diagram/blob/43616b3c7b8b766d99fad328615d2fcc69a3f284/subfig_rows.png)
+
+
 ```python
 import pandas as pd
 from matplotlib import pyplot as plt
