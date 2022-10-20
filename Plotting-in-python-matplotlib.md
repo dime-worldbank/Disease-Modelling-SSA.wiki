@@ -90,6 +90,8 @@ plt.title('Lolipop plots (absolute eyesore of a colour scheme)')
 plt.show()
 ```
 ![lolipop plots](https://github.com/RobertManningSmith/sankey_diagram/blob/9cbee245faf3ac8f9e19e8b6b0de5a1390bbebbd/lolipop.png)
+
+
 Unfortunately I can't seem to find a simple way to do the same thing where the points attach to a y-axis so I've made a function to do this:
 ```python
 def add_lolipop_stalks_on_y_axis(x_values, y_values, colour):
