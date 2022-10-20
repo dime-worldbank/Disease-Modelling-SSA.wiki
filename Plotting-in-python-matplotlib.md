@@ -545,7 +545,7 @@ plt.close()
 ![Sankey Diagram Example](https://raw.githubusercontent.com/RobertManningSmith/sankey_diagram/main/sankey_example.png)
 
 ### Gifs
-Gifs are really useful to convey information in a presentation, or just to help you understand model for yourself. Essentially they are a bunch of images played one after the other, so to create the gif, we first have to create a bunch of images. Fortunately I have a ton of pictures of my dog which we can use to create a gif.
+Gifs are really useful to convey information in a presentation, or just to help you understand model for yourself. Essentially they are a bunch of images played one after the other, so to create the gif, we first need to have to created a bunch of images. Fortunately I have a ton of pictures of my dog which we can use to create a gif.
 
 I've made a little function to create a gif, if you are creating a gif of something which needs to be in a particular order (e.g. moving forward in time) then make sure to label the date in the figure title, you can then set the 'files_numbered' parameter to be true and then you will be set!
 
@@ -588,11 +588,11 @@ save_folder = "/Users/robbiework/PycharmProjects/spacialEpidemiologyAnalysis/cra
 # give the gif a name
 save_name = 'barney.gif'
 # make sure that each image goes by slowly enough for everyone to enjoy
-gif_duration = 200
+gif_duration = 400
 # Use the function
 pictures_to_gif(picture_folder, save_folder, save_name, gif_duration, files_numbered=False)
 ```
-![barney](https://github.com/RobertManningSmith/sankey_diagram/blob/efc82dc6df8e96d3914aab4d935e38bebbce20d2/barney.gif)
+![barney](https://github.com/RobertManningSmith/sankey_diagram/blob/bb4b5e66359d59f5f54a05464ae59c45b8a651ea/barney.gif)
 
 ### Colours
 Colours in python can be specified in a number of ways, you can use strings to call certain colours as shown here:
