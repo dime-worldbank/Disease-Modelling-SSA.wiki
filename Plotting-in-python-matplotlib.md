@@ -88,6 +88,21 @@ plt.show()
 
 ![stacked bar](https://github.com/RobertManningSmith/sankey_diagram/blob/18dcfd6af8a7fa6e7d8bc420e06dcb787f6d2c89/stacked.png)
 
+```python
+
+# Square plots
+# create dummy data
+dummy_data = [1004, 720, 366, 360, 80]
+district_names = ["D1", "D2", "D3", "D4", "D5"]
+colours = ['r', 'b', 'g', 'c', 'y']
+# create a squar plot
+squarify.plot(dummy_data, label=district_names, color=colours, pad=2)
+
+plt.axis("off")
+plt.title('Districts causing the most cases')
+plt.show()
+```
+![square plots](https://github.com/RobertManningSmith/sankey_diagram/blob/d4ba0e218738d1ca17531c03cf632066f32835e2/square_plot.png)
 
 ### Map plotting
 ```python
