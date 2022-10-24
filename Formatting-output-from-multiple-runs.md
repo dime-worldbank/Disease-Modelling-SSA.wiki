@@ -45,7 +45,7 @@ def average_output_from_runs_v3(filepath, sample_size):
     # return the dataframe
     return storage_df
 ```
-### Calculating the standard deviation in the output from all runs in a given folder (spatial model)
+### Calculating the standard deviation in the output from all runs in a given folder (non-spatial model)
 ```python
 
 def std_output_from_runs_v1(filepath, sample_size):
