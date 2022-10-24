@@ -86,7 +86,7 @@ plt.show()
 
 ```
 
-![stacked bar](https://github.com/RobertManningSmith/sankey_diagram/blob/b44c106a21f473a983f348764b641ffc3c5816f2/stacked.png)
+![stacked bar](https://github.com/RobertManningSmith/sankey_diagram/blob/18dcfd6af8a7fa6e7d8bc420e06dcb787f6d2c89/stacked.png)
 
 
 ### Map plotting
