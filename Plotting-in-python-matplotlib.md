@@ -49,6 +49,46 @@ plt.show()
 plt.clf()
 ```
 ![sinewave_with_ci.png](https://github.com/RobertManningSmith/sankey_diagram/blob/4b1c6e219943182b6760f3fc717a3bb6443941df/sinewave_with_ci.png)
+
+### Bar charts
+Simple bar plots are easy to do
+```python
+# Bar charts
+# Create dummy data
+data = [10, 20, 30, 40, 50]
+plt.bar(np.arange(len(data)),  # create the x values to plot the bars on
+        data,  # give the 'y' values to plot on the bars
+        color='lightseelblue',  # choose a colour
+        )
+plt.xticks(np.arange(len(data)), ['a', 'b', 'c', 'd', 'e'])
+plt.ylabel('Dummy y')
+plt.title('Some title')
+plt.show()
+```
+
+![bar](https://github.com/RobertManningSmith/sankey_diagram/blob/5640fec468db273465db87668999d91ad99ecd00/bar.png)
+
+### Stacked bar charts
+Stacked bar chars are essentially the same as normal bar charts but with a small change, using the bottom option to stack one bar on top of another
+
+```python
+# Create dummy data
+total_DALYs = 100000
+total_YLD = 40000
+total_YLL = 60000
+plt.bar([0], [total_DALYs], color=['lightsteelblue'], label='DALYs')
+plt.bar([1], [total_YLD], color=['lightsalmon'], label='YLD')
+plt.bar([1], [total_YLL], color=['darksalmon'], label='YLL', bottom=[total_YLD])
+plt.xticks([0, 1], ['DALYs', 'Breakdown'])
+plt.legend()
+plt.title('Average number of DALYs and the YLL, YLD composition')
+plt.show()
+
+```
+
+![stacked bar](https://github.com/RobertManningSmith/sankey_diagram/blob/b44c106a21f473a983f348764b641ffc3c5816f2/stacked.png)
+
+
 ### Map plotting
 ```python
 # Plotting a map
