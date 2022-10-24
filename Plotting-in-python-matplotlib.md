@@ -112,6 +112,26 @@ add_lolipop_stalks_on_y_axis(x, y, 'r')
 plt.show()
 ```
 ![y-axis lolipop](https://github.com/RobertManningSmith/sankey_diagram/blob/5c35897560bf95620744748035871875b2c3c54e/y_axis_lolipop.png)
+
+
+
+### Pie charts
+```python
+# Pie chart
+# Create dummy data
+dummy_cfr = [0.97, 0.03]
+# Create the pie chart
+plt.pie(dummy_cfr,  # tell it what data to plot 
+        explode=[0, 0.3],  # 'pop' out one of the pie segments
+        labels=['Non-fatal', 'Fatal'],  # Create labels for each segment
+        colors=['lightsteelblue', 'lightsalmon'],  # Give color each segment
+        autopct='%.1f'  # Format the auto-percent labelling, .1 refers to the number of decimal places
+        )
+plt.title('Percent of Covid-19 cases that are fatal')
+plt.show()
+```
+![Pie charts](https://github.com/RobertManningSmith/sankey_diagram/blob/257d7d3f39d742aae965cde1778e7de44adc87b3/pie_chart.png)
+
 ### Joy division plots
 These look very complicated, but it's actually not as hard to make them as you would think. Really all that happens in these plots is we plot a bunch of lines with the same x values on top of one another (offsetting the y values each time to make sure we aren't plotting things on top of one-another). With a few extra specified parameters we can change how the figures look (in this case making them black) to make the recognisable style of the plots 
 ```python
@@ -620,6 +640,10 @@ plt.clf()
 ![reds](https://github.com/RobertManningSmith/sankey_diagram/blob/fdfaf6b7f07adc5a4c2a9db2e0f0e054158ba025/reds.png)
 ![greens](https://github.com/RobertManningSmith/sankey_diagram/blob/fdfaf6b7f07adc5a4c2a9db2e0f0e054158ba025/greens.png)
 ![blues](https://github.com/RobertManningSmith/sankey_diagram/blob/fdfaf6b7f07adc5a4c2a9db2e0f0e054158ba025/blues.png)
+
+### Colour maps
+When choosing colour schemes for maps you need to specify a colour map. There are loads to choose from and examples can be found here
+https://matplotlib.org/stable/gallery/color/colormap_reference.html
 
 ### Linestyles
 If you need to distinguish between lines beyond just colour, you can do so with linestyle controls
