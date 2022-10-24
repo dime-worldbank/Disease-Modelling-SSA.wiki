@@ -235,3 +235,41 @@ def calculate_has_cases_in_space_with_samples(filepath, timemax, samples):
     # return the dataframe
     return storage_df
 ```
+### Calculating the cumulative number of districts with covid cases from n runs in a given folder (spatial model)
+
+
+```python
+def calculate_cumulative_spread_in_districts(filepath, samples):
+    # create a dataframe to store the output in
+    storageDF = pd.DataFrame()
+    # iterate over the selected files
+    for file in random.sample(os.listdir(filepath), samples):
+        # load the data
+        data = pd.read_csv(filepath + file, delimiter='\t')
+        # drop the unnamed column
+        data = data.drop('Unnamed: 10', axis=1)
+        # create a dummy variable to store each districts cumulative cases in the country
+        data['cumulative_cases'] = [0] * len(data)
+        # calculate the new cases in each district
+        data['new_cases'] = data['metric_new_cases_asympt'] + data['metric_new_cases_sympt']
+        # create a dummy variable to store which district has cases in the country
+        data['has_cases'] = [0] * len(data)
+        # iterate over each district
+        for district in data.myId.unique():
+            # isolate the data to this district
+            cases_in_district = data.loc[data['myId'] == district]
+            # calculate the cumulative cases
+            data.loc[cases_in_district.index, 'cumulative_cases'] = np.cumsum(cases_in_district['new_cases'].values)
+            # look at which point in time the cumulative number of cases are greater than zero for 
+            # this district and store this as 1's and 0's
+            data.loc[cases_in_district.index, 'has_cases'] = \
+                [1 if val > 0 else 0 for val in np.cumsum(cases_in_district['new_cases'].values)]
+        # store this the dataframe
+        storageDF = storageDF.append(data)
+    # calculate the number of infected districts by time
+    n_infected_districts = storageDF.groupby('time').sum()
+    # average this out by the number of samples
+    cumulative_n_infected_dist = list(np.divide(n_infected_districts['has_cases'].values, samples))
+    # return the list of cumulative districts with Covid cases
+    return cumulative_n_infected_dist
+```
