@@ -15,7 +15,7 @@ def average_output_from_runs_v1(filepath, sample_size):
     return storage_df
 ```
 ### Averaging the output from all runs in a given folder (spatial model)
-
+```python
 def average_output_from_runs_v3(filepath, sample_size):
     storage_df = pd.DataFrame()
 
@@ -28,7 +28,7 @@ def average_output_from_runs_v3(filepath, sample_size):
     storage_df *= 100 / sample_size
     storage_df = storage_df.groupby('time').mean()
     return storage_df
-
+```
 ### Calculating the standard deviation in the output from all runs in a given folder (spatial model)
 ```python
 
