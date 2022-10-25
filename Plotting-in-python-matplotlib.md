@@ -91,12 +91,18 @@ plt.show()
 ```python
 
 # Square plots
+import squarify  # These plots require an additional package
 # create dummy data
+
 dummy_data = [1004, 720, 366, 360, 80]
 district_names = ["D1", "D2", "D3", "D4", "D5"]
 colours = ['r', 'b', 'g', 'c', 'y']
-# create a squar plot
-squarify.plot(dummy_data, label=district_names, color=colours, pad=2)
+# create a square plot
+squarify.plot(dummy_data,  # the data values which need to be sorted into squares
+              label=district_names,  # state the labels, ordered the same way as the data
+              color=colours,  # state the colours used in the plot, these are ordered in the same way as the data
+              pad=2  # create some space between the squares
+)
 
 plt.axis("off")
 plt.title('Districts causing the most cases')
