@@ -20,6 +20,7 @@ The Movement framework assumes individuals will be in one of three status nodes:
 <li> Home: the individual is within their own household.
 <li> Work: the individual is located based on their economic status. Note: for students and teachers, "work" indicates a school.
 <li> Community: the individual is located either in their home community or is out visiting a community in another district.
-</ul>
+
 ![Movement diagram](https://user-images.githubusercontent.com/61950655/198258551-e6978043-f255-4628-8e9e-82d6ec884065.png)
 
+</ul>
