@@ -9,6 +9,8 @@ We detail these frameworks below to give a sense of how this works in practice.
 <h2>Infectious Behaviour Framework</h2>
 
 "Compartments"
+![Infection model internal params - simplified](https://user-images.githubusercontent.com/61950655/198258320-32bba8ab-7a7d-4df8-8b94-c6344732a25f.png)
+
 
 <h2>Movement Behaviour Framework</h2>
 
@@ -19,4 +21,5 @@ The Movement framework assumes individuals will be in one of three status nodes:
 <li> Work: the individual is located based on their economic status. Note: for students and teachers, "work" indicates a school.
 <li> Community: the individual is located either in their home community or is out visiting a community in another district.
 </ul>
+![Movement diagram](https://user-images.githubusercontent.com/61950655/198258551-e6978043-f255-4628-8e9e-82d6ec884065.png)
 
