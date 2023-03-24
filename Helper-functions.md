@@ -1,5 +1,6 @@
 Code to create a new non-cumulative probability OD matrix from the cumulative probability ones
 
+```python
 def convert_cumulative_od_matrix_to_probabilities(data_path, save_path, average_week):
     """
     A function to convert the cumulative probability OD matrix to the probability of each someone in a given
@@ -22,3 +23,4 @@ def convert_cumulative_od_matrix_to_probabilities(data_path, save_path, average_
         data = data.groupby('home_region').mean()
         data = data.drop('weekday', axis=1)
     data.to_csv(save_path)
+```
