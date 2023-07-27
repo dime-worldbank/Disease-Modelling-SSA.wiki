@@ -4,7 +4,7 @@
 
 `econStatusMovementProb_week[day/end]_[single/multi].txt`
 
-**what is this based on???** Whence comes this data?
+Extracted based on Round 9 Manicaland survey as a function of whether or not someone goes out and has contacts within the community space on any given day. Used to reflect the likelihood that a person comes into contact with people outside their home.
 
 ### Movement between districts
 
@@ -17,14 +17,14 @@ Further, we cannot tell whether the same person has moved between locations mult
 
 The CDR data is preprocessed in Stata; its intermediate form is stored in `data/preprocessed/mobility/New Files`.
 
-**We need to explain this more**. What is i5 versus i3, for example? How are they calculated? Cite the WB paper on this.
+See more at [this GitHub](https://github.com/worldbank/covid-mobile-data) for information about the different indicators.
 
 
 ## Feeding the data into the simulation
 
-There are a number of 
+There are a number of ways data is fed into the simulation
 
-### Leaving the house in the first place!
+### Making contact with people outside the household
 
 We assume that individuals are more or less likely to travel beyond their immediate home based on their daily activities, which we in turn assume are based off of their economic status. Thus, someone who is a student is expected to leave the house every week day for school; someone who has disabilities or is out of work is expected to leave the home less frequently. This data is contained within the file `econStatusMovementProb_week[day/end]_[single/multi].txt`
 
