@@ -17,7 +17,7 @@ p_dea = probability of death
 ... for each respective age group. The data was taken from the model built by Kerr et al. and explained in the paper "Covasim: an agent-based model of COVID-19 dynamics and interventions" http://medrxiv.org/lookup/doi/10.1101/2020.05.10.20097469 
 
 3. dailyDistrictTransitionProb_preLockdown.csv
-The probability of movement from each district in the model (districts numbered d_1 to d_60) to each other district. Here in the dummy data, only 2 districts are given. The probability of movement of the original data is calculated based on an Origin Destination Matrix received from the World Bank, calculated from the Call Record Data of a mobile phone provider in Zimbabwe. 
+The probability of movement from each district in the model (districts numbered d_1 to d_60) to each other district pre-lockdowns being applied pre-Feb 2020. Here in the dummy data, only 2 districts are given. The probability of movement of the original data is calculated based on an Origin Destination Matrix received from the World Bank, calculated from the Call Record Data of a mobile phone provider in Zimbabwe. 
 
 4. econStatusMovementProb_otherday.txt
 The probability of each economic status/occupational category to leave their home on a weekend day. At the moment these parameters are assumption based.  
@@ -54,9 +54,20 @@ number of people that were in that venue when
 you were there?" or for transport "If you took any transportation service yesterday, what was the maximum number of people on the busiest transport service you took?
 
 12. num_tests_by_date.txt
+*NB. Let's ask Robbie - not sure if he got this from 
+https://ourworldindata.org/coronavirus
 
 13. params.txt
+This file contains the names of all the input files and their corresponding variable names in the model. This means that instead of having to change the names of input files within the model itself, they can be changed here, once and then the reference remains the same. 
 
 14. test_birth_rates.txt
+*NB. Let's ask Robbie - I think this is to do with his DALYs model
 
 15. test_mortality_rates.txt
+*NB. Let's ask Robbie - I think this is to do with his DALYs model
+
+Other files (as per the params.txt) that aren't in this list but should be: 
+
+15. dailyDistrictTransitionProb_Lockdown.csv
+The probability of movement from each district in the model (districts numbered d_1 to d_60) to each other district during the lockdowns that were applied in March, April and May 2020. Here in the dummy data, only 2 districts are given. The probability of movement of the original data is calculated based on an Origin Destination Matrix received from the World Bank, calculated from the Call Record Data of a mobile phone provider in Zimbabwe.
+
