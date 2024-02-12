@@ -11,6 +11,7 @@ def convert_cumulative_od_matrix_to_probabilities(data_path, save_path, average_
     :return:
     """
     data = pd.read_csv(data_path)
+    data = data.loc[:, ~data.columns.str.contains('^Unnamed')]
     for idx in data.index:
         cumulative_values = list(data.iloc[idx][2:])
         displaced_cumulative_values = np.insert(np.delete(cumulative_values, -1), 0, 0)
