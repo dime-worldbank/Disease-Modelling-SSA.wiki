@@ -23,5 +23,9 @@ def convert_cumulative_od_matrix_to_probabilities(data_path, save_path, average_
     if average_week:
         data = data.groupby('home_region').mean()
         data = data.drop('weekday', axis=1)
+        try:
+            data = data.drop('weekday', axis=1)
+        except KeyError:
+            print("not found")
     data.to_csv(save_path)
 ```
