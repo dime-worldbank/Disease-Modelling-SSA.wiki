@@ -205,10 +205,4 @@ The infection behaviour framework also triggers the spread of COVID, influences 
 
 # Simulation calling files
 
-## Household
-
-###  Responsibilities
-
-###  Unit tests
-
-###  Proposed changes
+## single run etc..
