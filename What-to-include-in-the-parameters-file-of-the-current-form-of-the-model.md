@@ -1,4 +1,4 @@
-This page breaks down what is included in the model parameters file in the form currently present in the master branch.
+This page breaks down what is included in the model parameters file in the form currently present in the master branch. Last updated 12/06/2024
 
 dataDir: - Just a link to the folder where the rest of the data files are contained
 
@@ -25,3 +25,4 @@ birth_rate_filename: A file which handles the age-dependent rate at which women 
 
 testDataFilename: A file containing the number of tests administered to the population
 testLocationFilename: A file which lists the areas where we want to administer tests
+
