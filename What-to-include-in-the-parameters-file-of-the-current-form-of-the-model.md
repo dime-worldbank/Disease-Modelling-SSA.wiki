@@ -13,9 +13,6 @@ economic_status_otherday_movement_prob_filename: A file with probabilities of ea
 economic_status_num_daily_interacts_filename: A file with the number of daily interactions associated with each occupation
 econ_interaction_distrib_filename: Currently unused, due for deletion
 
-community_num_interaction_perTick: Integer, self explanatory 
-setting_perfectMixing: Boolean, whether we group the population into workplace bubbles or allow people to mix with everyone in a particular location
-
 line_list_filename: A list of districts and number of cases where we will first seed the infections in the simulation
 infection_transition_params_filename: Age based parameters which we use to determine transitions between disease states
 lockdown_changeList_filename: A file where we can triggers a lockdown to occur on a specific date (probably due for deletion)
