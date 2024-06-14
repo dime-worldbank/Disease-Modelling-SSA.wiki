@@ -11,7 +11,7 @@ def average_output_from_runs_v1(filepath, sample_size):
         # drop the unnamed column
         data = data.drop('Unnamed: 10', axis=1)
         # store the output in the dataframe
-        storage_df = storage_df.append(data)
+        storage_df = storage_df._append(data)
     # Calculate the average values of each output by each day
     storage_df = storage_df.groupby('time').mean()
     # Scale the outputs to the population size
@@ -37,7 +37,7 @@ def average_output_from_runs_v3(filepath, sample_size):
         # calculate the number of new cases
         data['new_cases'] = data['metric_new_cases_asympt'] + data['metric_new_cases_sympt']
         # store the averaged out metrics in the dataframe
-        storage_df = storage_df.append(data)
+        storage_df = storage_df._append(data)
     # scale estimates to population levels
     storage_df *= 100 / sample_size
     # group averaged out estimates by time
@@ -58,7 +58,7 @@ def std_output_from_runs_v1(filepath, sample_size):
         # drop the unnamed column
         data = data.drop('Unnamed: 10', axis=1)
         # store the output in the dataframe
-        storage_df = storage_df.append(data)
+        storage_df = storage_df._append(data)
     # Calculate the standard variation in values of each output by each day
     storage_df = storage_df.groupby('time').std()
     # Scale the outputs to the population size
@@ -85,7 +85,7 @@ def std_output_from_runs_v3(filepath, sample_size):
         # calculate the number of new cases
         data['new_cases'] = data['metric_new_cases_asympt'] + data['metric_new_cases_sympt']
         # store the averaged out metrics in the dataframe
-        storage_df = storage_df.append(data)
+        storage_df = storage_df._append(data)
     # scale estimates to population levels
     storage_df *= 100 / sample_size
     # calculate standard deviation by time
@@ -107,7 +107,7 @@ def sample_output_from_runs_v1(filepath, sample_size, number_of_samples):
         # drop the unnamed column
         data = data.drop('Unnamed: 10', axis=1)
         # store the output in the dataframe
-        storage_df = storage_df.append(data)
+        storage_df = storage_df._append(data)
     # Calculate the total number of new cases
     storage_df['new_cases'] = storage_df['metric_new_cases_asympt'] + storage_df['metric_new_cases_sympt']
     # Calculate the average and variation in values of each output by each day
@@ -137,7 +137,7 @@ def sample_output_from_runs_v3(filepath, sample_size, number_of_samples):
         # calculate the number of new cases
         data['new_cases'] = data['metric_new_cases_asympt'] + data['metric_new_cases_sympt']
         # store the averaged out metrics in the dataframe
-        storage_df = storage_df.append(data)
+        storage_df = storage_df._append(data)
     # scale estimates to population levels
     storage_df *= 100 / sample_size
     # calculate mean and standard deviation by time
