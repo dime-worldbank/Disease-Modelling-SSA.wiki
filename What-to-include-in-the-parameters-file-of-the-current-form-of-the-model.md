@@ -8,9 +8,9 @@ district_transition_LOCKDOWN_filename: - The OD-matrix of population mobility du
 district_transition_PRELOCKDOWN_filename: - The OD-matrix of population mobility during a outside of a lockdown setting
 district_leaving_filename: - Due to be removed to not being a useful addition to the model
 
-economic_status_weekday_movement_prob_filename: A file with probabilities of each occupation leaving and going to work during weekdays (DO WE NEED THIS?)
-economic_status_otherday_movement_prob_filename: A file with probabilities of each occupation leaving and going to work during weekends(DO WE NEED THIS?)
-economic_status_num_daily_interacts_filename: A file with the number of daily interactions associated with each occupation
+economic_status_weekday_movement_prob_filename: A file with probabilities of each occupation leaving the house on weekdays (DO WE NEED THIS?)
+economic_status_otherday_movement_prob_filename: A file with probabilities of each occupation leaving the house during weekends(DO WE NEED THIS?)
+economic_status_num_daily_interacts_filename: A file with the number of daily interactions associated with each occupation (Due for removal)
 econ_interaction_distrib_filename: Currently unused, due for deletion
 
 line_list_filename: A list of districts and number of cases where we will first seed the infections in the simulation
