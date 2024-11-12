@@ -66,13 +66,4 @@ with?", or for school "How big is your biggest class at your educational facilit
 number of people that were in that venue when
 you were there?" or for transport "If you took any transportation service yesterday, what was the maximum number of people on the busiest transport service you took?
 
-## Testing specific model
-
-13. **most_travelled_from_testing.txt**
-This file indicates the districts with the highest mobility in the model. 
-*N.B. Sarah I don't think this is used in the model? Unless Robbie used it?  
-
-
-14. **num_tests_by_date.txt**
-This file is the number of tests conducted in Zimbabwe each day from May 13th 2020, https://ourworldindata.org/coronavirus
 
