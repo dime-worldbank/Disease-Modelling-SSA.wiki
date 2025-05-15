@@ -13,6 +13,10 @@ We detail these frameworks below to give a sense of how this works in practice.
 "Compartments"
 ![Infection model internal params - simplified](https://user-images.githubusercontent.com/61950655/198258320-32bba8ab-7a7d-4df8-8b94-c6344732a25f.png)
 
+<h2>Dummy Infectious Disease Progression Framework</h2>
+
+"Compartments"
+
 
 <h2>Movement Behaviour Framework</h2>
 
