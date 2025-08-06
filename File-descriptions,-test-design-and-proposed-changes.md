@@ -48,8 +48,8 @@ The infection behaviour framework also triggers the spread of COVID, influences 
 ## Infection
 
 ###  Responsibilities
-* Linked to a person to represent their infection
-* Stores information about the infection in that person
+* Linked to a host to represent their infection
+* Stores information about the infection in that host
 * Begins the infectious behaviour framework 
 
 ###  Unit tests
@@ -70,13 +70,21 @@ The infection behaviour framework also triggers the spread of COVID, influences 
 ###  Proposed changes
 * None
 
-## Person
+## Hosts
 
-###  Responsibilities
+###  Person
 * Holds demographic information about the person
 * Holds relevant epidemic info about the person
 * Hosts the infect neighbours function
+* Interacts with water
 * Create infections
+
+
+###  Water
+* Is a source and recipient of waterborne diseases
+* Holds relevant geographic and physical information about the water source
+* Create waterborne infections
+
 
 ###  Unit tests
 * tbd
