@@ -79,3 +79,18 @@ We also now have the following disease objects in the model
 
 ###  Responsibilities
 * Read in parameter files and store them, attached to simulation object
+
+# Unit tests
+## Mobility testings
+This test suite checks the following
+* People with the community behaviour node switch to the home behaviour node at the end of the day
+* People within the community location go back to their home location at the end of the day
+* People doing the home behaviour node switch to the community behaviour node at the start of the day
+* People within the home location go back to their community location at the start of the day (if we aren't modelling workplaces)
+* When we exclude the modelling of workplaces in the model, people only go do the home and community behaviours
+* When we exclude the modelling of workplaces in the model, people only go to the home and community location
+* Lockdown reduces the number of visits to other admin zones (reduced outbound mobility)
+* People go to their workplace (if we model them)
+* People at work go to the community or home afterwards
+
+## Mobility testings
