@@ -1,4 +1,4 @@
-# This list was last updated on the 15th of February 2024
+# This list was last updated in August 2025
 
 ***
 # Behaviours
@@ -9,7 +9,8 @@
 At the highest level the infectious behaviour framework:
 * Creates different infection statuses.
 * Handles transition between infection statuses.
-The infection behaviour framework also triggers the spread of COVID, influences a person's movement and their eligibility to get tested for COVID.
+
+In the context of the COVID model, the infection behaviour framework also triggers the spread of COVID, influences a person's movement and their eligibility to get tested for COVID.
 
 ### Unit tests
 * Ensure that the transition between states occurs as it should, specifically, disease progression has a set path from one behaviour node to the next.
@@ -17,58 +18,36 @@ The infection behaviour framework also triggers the spread of COVID, influences 
 * Changed to movement are only triggered from appropriate nodes
 * COVID testing eligibility is only set from appropriate nodes
 
-###  Proposed changes
-* Change infectious behaviour into an interface, which then will be implemented from COVID and other diseases in the future
-
 ## Movement behaviour
 
 ###  Responsibilities
 * Controls whether people are at home, visiting another location or at work
 
-###  Unit tests
-* tbd
-
-###  Proposed changes
-* None
-
 ***
 # Objects
 
-## Household
+## Locations
 
-###  Responsibilities
-* Represents each agent's household and contains a group of people living there
+###  Households
+* Represents each agent's household and can contain (depending on individual movement) a group of people living there. Agents start of end their day here
 
-###  Unit tests
-* Each person has a list of people in their household. This list should be the same for everyone else in that household.
+### Workplaces
+* Represents each agent's workplace location, these are either a specified location linked to their occupation or will be based in the broader community location. Agent may visit workplace locations as part of their daily routine
 
-###  Proposed changes
-* None
+### Communities
+* Represents the shared communal space available to all agents. When travelling to out of home province/district/ward locations, this is where agents will visit.
 
-## Infection
+
+## Infections
 
 ###  Responsibilities
 * Linked to a host to represent their infection
 * Stores information about the infection in that host
 * Begins the infectious behaviour framework 
 
-###  Unit tests
-* tbd
 
 ###  Proposed changes
 * Make a generalised version of what we expect an infection to be, make covid infections and spurious symptoms be inherited from this object.
-
-## Location
-
-###  Responsibilities
-* Supertype of all location objects
-* Names locations
-* Manages who is where spatialy
-
-###  Unit tests
-* tbd
-###  Proposed changes
-* None
 
 ## Hosts
 
