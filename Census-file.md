@@ -7,11 +7,10 @@ a. person_id - individual identifier for each agent
 b. age 
 c. sex
 d. household_id - to enable grouping of households
-e. district_id - in numeric format 1-60 (no d_)
-f. economic_status - a subselection of occupations grouped from the census
-g. economic_activity_location_id
+e. workplace_id - a string id tying this person to a workplace location and workplace bubble
+f. district_id - in string format, d_1-d_60
+g. economic_status - a subselection of occupations grouped from the census
 h. school_goers - a dummy to identify those going to school for reopening simulations
-i. manufacturing_workers - a dummy to identify manufacturing workers for a reopening simulation
 
 4. Running the script outlined in 3 will output a file named 'census_sample_Xperc_070921.csv' to the data/preprocessed/census folder. Folders should be created accordingly for each file type. Note that these datafiles are not available on Github as they would consume too much memory.
 
