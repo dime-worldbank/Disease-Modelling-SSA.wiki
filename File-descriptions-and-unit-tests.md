@@ -82,7 +82,7 @@ We also now have the following disease objects in the model
 
 # Unit tests
 ## Mobility testings
-This test suite checks the following
+This test suite checks the following:
 * People with the community behaviour node switch to the home behaviour node at the end of the day
 * People within the community location go back to their home location at the end of the day
 * People doing the home behaviour node switch to the community behaviour node at the start of the day
@@ -93,4 +93,68 @@ This test suite checks the following
 * People go to their workplace (if we model them)
 * People at work go to the community or home afterwards
 
-## Mobility testings
+## Coronavirus Infectious Behaviour Disease testing
+This test suite checks:
+* If there are no COVID-19 infections, people only have the susceptible behaviour node
+* The exposed behaviour node lead to susceptible, presymptomatic and asymptomatic behaviour nodes only
+* The presymptomatic behaviour node leads to the mild behaviour node only
+* The asymptomatic behaviour node leads to recovered nodes only
+* The mild behaviour node leads to severe and recovered nodes only
+* Mild infections resolve to recovered when we block disease progression
+* The severe behaviour node leads to critical and recovered nodes only
+* severe infections resolve to recovered when we block disease progression
+* The critical behaviour node leads to dead and recovered nodes only
+* Critical infections resolve to recovered when we block disease progression
+* Recovered behaviour nodes do not change
+* Dead behaviour nodes do not change
+* If we give everyone an infection, eventually they will recover or die
+* New COVID-19 cases are created
+
+## COVID-19 spurious symptom testing
+This test suite checks:
+* Check people with symptomatic COVID-19 do not get spurious symptoms
+* Check people can have asymptomatic COVID-19 and spurious symptoms
+* Check setting COVID-19 spurious symptom and testing eligibility properties are being removed after a week
+* Check COVID-19 spurious symptoms and testing eligibility properties are being set when created
+* Check spurious symptom objects are created
+
+## Dummy disease testing
+This test suite checks: 
+* People get the dummy diseases (infectious, waterborne and NCD)
+* Vertical transmission of the dummy infectious disease works
+* Horizontal transmission of the dummy infectious disease works
+* No new cases of the dummy NCD are created with no 'rate of acquisition'
+* That new cases of the dummy NCD occur over time
+* That more new dummy NCDs occur in those with risk factors (dummy risk factors are being male and being over 50 years old)
+* Dummy waterborne diseases are spread to water
+* Dummy waterborne diseases are spread to people
+* No new dummy waterborne cases happen if people do not interact with water
+* That duplicated infection types do not happen
+
+## COVID-19 disease testing testing
+This test suite checks: 
+* Tests only happen for those with symptoms of COVID-19
+
+## Demography testing
+This test suite checks: 
+* Births are increasing population size
+* Births do not occur in males
+* Death rates are sex dependent
+* Ages increase over the course of the simulation
+
+## Parameter testing
+This test suite checks: 
+* Optional model variations specific parameter files (e.g. demography, lockdown, COVID-19 disease testing, etc...) do no stop the model from running if not included in the simulation
+* Faulty input data or parameters files not formatted in the correct way will result in the simulation not running
+
+## Workplace testing
+This test suite checks:
+* Workplace locations are loaded into the model
+* Workplace 'bubbles' are being made
+* Each person's workplace bubble contains everyone in their workplace
+* People go to their workplace
+* Workplace contact count data is being loaded
+* Workplace constraints are being loaded
+* Those constrained to home are immobilised
+* Those constrained to the community are not at work
+* Workplace constraints run without issue
